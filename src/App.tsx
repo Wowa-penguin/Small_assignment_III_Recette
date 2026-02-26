@@ -1,11 +1,11 @@
 import React from "react";
-import logo from "./logo.svg";
-import "./App.css";
+import "./styles/App.css";
 
 function App() {
   return (
     <div className="App">
-      <p>Hello, World!</p>
+      <p className="Test">Hello, World!</p>
+      <p>No</p>
     </div>
   );
 }
