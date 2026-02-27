@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import recipesLoter from "./router/recipesLoter";
 import recipeTypeLoter from "./router/recipeTypeLoter";
+import populateLoter from "./router/populateLoter";
 import { Recipe, RecipeType } from "./types/dataTypes";
 import RecipeCard from "./components/recipeCard/recipeCard";
 import "./App.css";
@@ -13,6 +14,8 @@ function App() {
   useEffect(() => {
     async function load() {
       try {
+        // ? for dev
+        // curl http://localhost:3500/populate
         const getRecipes = await recipesLoter();
         const getRecipesTypes = await recipeTypeLoter();
         setRecipes(getRecipes);
@@ -34,17 +37,13 @@ function App() {
       ) : (
         <>
           {recipes.map((recipe) => (
-            <RecipeCard
-              _id={recipe._id}
-              title={recipe.title}
-              description={recipe.description}
-              author={recipe.author}
-              image={recipe.image}
-              recipeType={recipe.recipeType}
-              tags={recipe.tags}
-              instructions={recipe.instructions}
-              ingredients={recipe.ingredients}
-            />
+            <div key={recipe._id}>
+              <RecipeCard
+                title={recipe.title}
+                image={recipe.image}
+                tags={recipe.tags}
+              />
+            </div>
           ))}
           <p>recipe types</p>
           {recipeTypes.map((recipeType) => (
