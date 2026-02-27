@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import recipesLoter from "./router/recipesLoter";
 import recipeTypeLoter from "./router/recipeTypeLoter";
 
@@ -14,6 +14,7 @@ function App() {
   const [allRecipes, setAllRecipes] = useState<Recipe[]>([]);
   const [recipeTypes, setRecipeTypes] = useState<RecipeType[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+  const [search, setSearch] = useState<string>("");
 
   const [filterType, setFilterType] = useState<string | null>(null);
 
@@ -44,9 +45,20 @@ function App() {
   };
 
   const visibleRecipes = useMemo(() => {
-    if (!filterType) return allRecipes;
-    return allRecipes.filter((r) => r.recipeType === filterType);
-  }, [allRecipes, filterType]);
+    let filtered = allRecipes;
+
+    if (filterType) {
+      filtered = filtered.filter((r) => r.recipeType === filterType);
+    }
+
+    if (search) {
+      filtered = filtered.filter((r) =>
+        r.title.toLowerCase().includes(search.toLowerCase()),
+      );
+    }
+
+    return filtered;
+  }, [allRecipes, filterType, search]);
 
   return (
     <div className="app">
@@ -54,7 +66,7 @@ function App() {
         <p>is loading...</p>
       ) : (
         <>
-          <SearchBar />
+          <SearchBar value={search} onChange={setSearch} />
           <div className="main-grid">
             <ExploreButtons selectCoures={pickCoures} />
 

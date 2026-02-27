@@ -19,6 +19,9 @@
   grid-template-columns: 30px 1fr;
   align-content: center;
 }
+.search-bar-perent .search-bar:focus-visible {
+  border: none;
+}
 .search-bar-perent .search-bar img {
   width: 20px;
   height: 20px;
