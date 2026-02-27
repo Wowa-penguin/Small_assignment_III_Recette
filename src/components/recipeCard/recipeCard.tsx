@@ -1,4 +1,3 @@
-import React from "react";
 import { Tag } from "../../types/dataTypes";
 import "./recipeCard.css";
 
@@ -41,7 +40,7 @@ const RecipeCard = ({ title, image, tags }: RecipeCardPropes) => {
   });
 
   return (
-    <div className="parent">
+    <div className="cart-parent">
       <img src={srcImg} alt="" className="img" />
       <p>{title}</p>
       <div className="tag-parent">

@@ -1,4 +1,4 @@
-.parent {
+.cart-parent {
   width: 270px;
   height: 230px;
   display: grid;
@@ -7,20 +7,20 @@
   align-content: center;
   background-color: #fff;
 }
-.parent p {
+.cart-parent p {
   color: #929292;
   margin: 0;
   font-size: 12px;
 }
-.parent img {
+.cart-parent img {
   width: 200px;
   height: 150px;
 }
-.parent .tag-parent {
+.cart-parent .tag-parent {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
 }
-.parent .tag-parent img {
+.cart-parent .tag-parent img {
   width: 25px;
   height: 25px;
 }
