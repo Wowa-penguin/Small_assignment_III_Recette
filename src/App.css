@@ -1,11 +1,13 @@
-.app {
+.main-grid {
   display: grid;
-  grid-template-rows: 225px 80px 20px 1fr;
+  grid-template-rows: 80px 20px 1fr;
   row-gap: 40px;
+  width: 1200px;
+  justify-self: center;
 }
 
 .recipes-to-explor-perent {
-  width: 1125px;
+  width: 100%;
   justify-self: center;
 }
 
@@ -19,7 +21,7 @@
 }
 
 .recipe-cards-perent {
-  width: 1125px;
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   justify-self: center;

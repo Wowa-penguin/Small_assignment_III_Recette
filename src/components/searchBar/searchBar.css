@@ -1,10 +1,11 @@
 .search-bar-perent {
   background-color: #219ebc;
+  height: 250px;
   display: grid;
   grid-template-rows: 75px 80px;
   justify-content: center;
   align-content: center;
-  margin-bottom: 40px;
+  margin-bottom: 80px;
 }
 .search-bar-perent .search-bar {
   width: 650px;
