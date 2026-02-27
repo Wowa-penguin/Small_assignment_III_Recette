@@ -1,0 +1,31 @@
+.search-bar-perent {
+  background-color: #219ebc;
+  display: grid;
+  grid-template-rows: 75px 80px;
+  justify-content: center;
+  align-content: center;
+}
+.search-bar-perent .search-bar {
+  width: 650px;
+  height: 50px;
+  padding: 5px;
+  padding-left: 15px;
+  padding-right: 10px;
+  border-radius: 25px;
+  background-color: #fff;
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  align-content: center;
+}
+.search-bar-perent .search-bar img {
+  width: 20px;
+  height: 20px;
+}
+.search-bar-perent .search-bar input {
+  border: none;
+}
+.search-bar-perent p {
+  color: #fff;
+  font-size: 35px;
+  text-align: center;
+}

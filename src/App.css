@@ -1,4 +1,12 @@
-.Test {
-  text-align: center;
-  color: red;
+.app {
+  display: grid;
+  grid-template-rows: 225px 100px 1fr;
+}
+
+.recipe-cards-perent {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  justify-self: center;
+  column-gap: 20px;
+  row-gap: 20px;
 }

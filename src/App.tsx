@@ -1,9 +1,13 @@
 import React, { useState, useEffect, useMemo } from "react";
 import recipesLoter from "./router/recipesLoter";
 import recipeTypeLoter from "./router/recipeTypeLoter";
+
 import { Recipe, RecipeType } from "./types/dataTypes";
+
+import SearchBar from "./components/searchBar/searchBar";
 import ExploreButtons from "./components/exploreButtons/exploreButtons";
 import RecipeCard from "./components/recipeCard/recipeCard";
+
 import "./App.css";
 
 function App() {
@@ -31,7 +35,7 @@ function App() {
 
   const pickCoures = (pick: string) => {
     if (pick === "all") {
-      setFilterType(null); // show all
+      setFilterType(null);
       return;
     }
 
@@ -45,27 +49,26 @@ function App() {
   }, [allRecipes, filterType]);
 
   return (
-    <div className="App">
+    <div className="app">
       {loading ? (
         <p>is loading...</p>
       ) : (
         <>
+          <SearchBar />
+
           <ExploreButtons selectCoures={pickCoures} />
 
-          {visibleRecipes.map((recipe) => (
-            <div key={recipe._id}>
-              <RecipeCard
-                title={recipe.title}
-                image={recipe.image}
-                tags={recipe.tags}
-              />
-            </div>
-          ))}
-
-          <p>recipe types</p>
-          {recipeTypes.map((recipeType) => (
-            <p key={recipeType._id}>{recipeType.name}</p>
-          ))}
+          <div className="recipe-cards-perent">
+            {visibleRecipes.map((recipe) => (
+              <div key={recipe._id}>
+                <RecipeCard
+                  title={recipe.title}
+                  image={recipe.image}
+                  tags={recipe.tags}
+                />
+              </div>
+            ))}
+          </div>
         </>
       )}
     </div>
