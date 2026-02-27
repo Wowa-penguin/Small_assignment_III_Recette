@@ -1,9 +1,25 @@
 .app {
   display: grid;
-  grid-template-rows: 225px 100px 1fr;
+  grid-template-rows: 225px 80px 20px 1fr;
+  row-gap: 40px;
+}
+
+.recipes-to-explor-perent {
+  width: 1125px;
+  justify-self: center;
+}
+
+.recipes-to-explor {
+  margin: 0;
+  color: #929292;
+}
+
+.recipes-count {
+  color: #000;
 }
 
 .recipe-cards-perent {
+  width: 1125px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   justify-self: center;

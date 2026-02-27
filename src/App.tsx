@@ -58,6 +58,13 @@ function App() {
 
           <ExploreButtons selectCoures={pickCoures} />
 
+          <div className="recipes-to-explor-perent">
+            <p className="recipes-to-explor ">
+              You have <b className="recipes-count">{visibleRecipes.length}</b>{" "}
+              recipes to explore.
+            </p>
+          </div>
+
           <div className="recipe-cards-perent">
             {visibleRecipes.map((recipe) => (
               <div key={recipe._id}>
