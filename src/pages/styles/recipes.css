@@ -1,0 +1,59 @@
+.recipe-main {
+  margin-bottom: 30px;
+}
+.recipe-main .img-container {
+  width: 100%;
+  height: 500px;
+}
+.recipe-main .img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.recipe-main .recipe-info {
+  margin-top: 20px;
+  display: grid;
+  grid-template-rows: 40px 20px 1fr;
+  row-gap: 20px;
+  width: 1200px;
+  justify-self: center;
+}
+.recipe-main .recipe-info h1 {
+  margin: 0;
+}
+.recipe-main .recipe-info p {
+  margin: 0;
+  color: #929292;
+}
+.recipe-main .recipe-info .boxs {
+  width: 350px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+.recipe-main .recipe-info .boxs .box-info {
+  display: grid;
+  grid-template-rows: repeat(2, 1fr);
+  justify-content: center;
+  align-items: center;
+  padding-top: 15px;
+  padding-bottom: 15px;
+  width: 150px;
+  height: 75px;
+  border: solid #929292 1px;
+  border-radius: 10px;
+}
+.recipe-main .recipe-info .boxs .box-info .box-name {
+  text-align: center;
+  color: #000;
+}
+.recipe-main .recipe-info .boxs .box-info .box-text {
+  color: #000;
+  text-align: center;
+  font-weight: bold;
+}
+.recipe-main .recipe-info .ingredients ul {
+  padding-left: 15px;
+}
+.recipe-main .recipe-info .ingredients ul li {
+  color: #929292;
+}
