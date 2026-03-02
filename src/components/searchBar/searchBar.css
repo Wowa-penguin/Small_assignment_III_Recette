@@ -1,6 +1,6 @@
 .search-bar-perent {
   background-color: #219ebc;
-  height: 250px;
+  height: 350px;
   display: grid;
   grid-template-rows: 75px 80px;
   justify-content: center;

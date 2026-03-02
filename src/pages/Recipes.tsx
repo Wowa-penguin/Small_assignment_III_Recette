@@ -66,21 +66,23 @@ const Recipes = () => {
             </div>
             <h2>About recipe</h2>
             <p>{recipe?.description}</p>
-            <div className="ingredients">
-              <h2>Ingredients</h2>
-              <ul>
-                {recipe?.ingredients.map((ingredient) => (
-                  <li>{ingredient.ingredient}</li>
+            <div>
+              <div className="ingredients">
+                <h2>Ingredients</h2>
+                <ul>
+                  {recipe?.ingredients.map((ingredient) => (
+                    <li>{ingredient.ingredient}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="instructions">
+                <h2>Instructions</h2>
+                {recipe?.instructions.map((instruction) => (
+                  <p>
+                    {instruction.step}. {instruction.description}
+                  </p>
                 ))}
-              </ul>
-            </div>
-            <div className="instructions">
-              <h2>Instructions</h2>
-              {recipe?.instructions.map((instruction) => (
-                <p>
-                  {instruction.step}. {instruction.description}
-                </p>
-              ))}
+              </div>
             </div>
           </div>
         </div>
