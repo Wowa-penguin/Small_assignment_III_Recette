@@ -82,6 +82,7 @@ const Home = () => {
             <div className="recipe-cards-perent">
               {visibleRecipes.map((recipe) => (
                 <RecipeCard
+                  id={recipe._id}
                   title={recipe.title}
                   image={recipe.image}
                   tags={recipe.tags}

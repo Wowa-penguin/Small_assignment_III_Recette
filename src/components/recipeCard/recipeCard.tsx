@@ -1,7 +1,10 @@
+import { Link } from "react-router-dom";
+
 import { Tag } from "../../types/dataTypes";
 import "./recipeCard.css";
 
 interface RecipeCardPropes {
+  id: string;
   title: string;
   image: string;
   tags: Tag[];
@@ -13,7 +16,7 @@ type RecipeTags = {
   icon?: string;
 };
 
-const RecipeCard = ({ title, image, tags }: RecipeCardPropes) => {
+const RecipeCard = ({ id, title, image, tags }: RecipeCardPropes) => {
   const base64 = image;
   const srcImg = `data:image/png;base64,${base64}`;
 
@@ -40,15 +43,17 @@ const RecipeCard = ({ title, image, tags }: RecipeCardPropes) => {
   });
 
   return (
-    <div className="cart-parent">
-      <img src={srcImg} alt="" className="img" />
-      <p>{title}</p>
-      <div className="tag-parent">
-        {recipeTags.map((tag) => (
-          <img src={tag.icon} alt={tag.key} />
-        ))}
+    <Link key={id} to={`/recipe/${id}`}>
+      <div className="cart-parent">
+        <img src={srcImg} alt="" className="img" />
+        <p>{title}</p>
+        <div className="tag-parent">
+          {recipeTags.map((tag) => (
+            <img src={tag.icon} alt={tag.key} />
+          ))}
+        </div>
       </div>
-    </div>
+    </Link>
   );
 };
 
